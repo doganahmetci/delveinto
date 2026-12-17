@@ -1,0 +1,7 @@
+logs/*.log
+*.log
+.venv
+venv
+.delvinto
+*.code-workspace
+logs/
