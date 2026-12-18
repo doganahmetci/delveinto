@@ -1,27 +1,57 @@
 [project]
-site_url = "https://www.example.com/"
-site_name = "Documentation"
-# site_description = "Your project description"
-# site_author = "Your name"
+site_url = "http://www.doganahmetci.com.tr"
+site_name = "çin fağfuru"
+site_description = "A website dedicated to demistfying random things."
+site_author = "Doğan AHMETCİ"
 
-# copyright = "Copyright &copy; 2026 Your name"
+copyright = "Copyright &copy; 2026 Doğan AHMETCİ"
 
-# repo_url = "https://github.com/user/repo"
-# repo_name = "user/repo"
+repo_url = "https://github.com/doganahmetci/delvinto"
+repo_name = "doganahmetci/delvinto"
 # edit_uri = "edit/main/docs/"
 
 nav = [
-  { "Get started" = "index.md" },
-  { "Markdown in 5min" = "markdown.md" },
+  { "home" = "index.md" },
+  { "programming" = [
+    { "languages" = [
+      { "python" = [
+        "programming/python/index.md",
+        { "tk interface" = [
+          "programming/python/tkinter/index.md"
+          ]},
+        { "pygobject" = [
+          "programming/python/gtk/index.md"
+          ]},
+        ]},
+      ]},
+    ]},
+  { "tools" = [
+    { "i18n & l10n" = [
+      { "gettext" = [
+        "tools/gettext/index.md",
+        { "workflow" = [
+          "tools/gettext/workflow/index.md",
+          "tools/gettext/workflow/xgettext.md"
+        ]}
+      ]},
+    ]}
+  ]},
+  { "standards & specs" = [
+    "standards/index.md"
+  ]},
+  { "blog" = [
+    "blog/index.md"
+  ]},
+  { "bio" = "bio/index.md" },
 ]
 
-# extra_css = ["stylesheets/extra.css"]
+extra_css = ["assets/stylesheets/extra.css"]
 # extra_javascript = ["javascripts/extra.js"]
 
 [project.theme]
-# variant = "classic"
-# custom_dir = "overrides"
-# favicon = "images/favicon.png"
+variant = "modern"
+custom_dir = "overrides"
+favicon = "assets/avatar.png"
 language = "en"
 features = [
   "announce.dismiss",
@@ -34,57 +64,110 @@ features = [
   "content.tabs.link",
   "content.tooltips",
   # "header.autohide",
-  # "navigation.expand",
+  "navigation.expand",
   "navigation.footer",
   "navigation.indexes",
   "navigation.instant",
   "navigation.instant.prefetch",
-  # "navigation.instant.progress",
+  "navigation.instant.progress",
   "navigation.path",
-  # "navigation.prune",
+  "navigation.prune",
   "navigation.sections",
-  # "navigation.tabs",
-  # "navigation.tabs.sticky",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
   "navigation.top",
   "navigation.tracking",
   "search.highlight",
-  # "toc.follow",
+  "toc.follow",
   # "toc.integrate",
 ]
 
-# logo = "assets/logo.png"
+logo = "assets/avatar.png"
 
-# [project.theme.icon]
-# logo = "lucide/smile"
+[project.theme.icon]
+repo = "fontawesome/brands/github"
 
-# [project.theme.font]
-# text = "Inter"
-# code = "Jetbrains Mono"
+[project.theme.font]
+text = "Noto Sans"
+code = "Jetbrains Mono"
+
+#[[project.theme.palette]]
+#media = "(prefers-color-scheme)"
+#toggle.icon = "lucide/sun-moon"
+#toggle.name = "Switch to light mode"
 
 [[project.theme.palette]]
-media = "(prefers-color-scheme)"
-toggle.icon = "lucide/sun-moon"
-toggle.name = "Switch to light mode"
-
-[[project.theme.palette]]
+primary = "lime"
+accent = "deep-purple"
 media = "(prefers-color-scheme: light)"
 scheme = "default"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
+primary = "teal"
+accent = "lime"
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 
-# [[project.extra.social]]
-# icon = "fontawesome/brands/github"
-# link = "https://github.com/user/repo"
+[project.extra]
+homepage = "https://www.doganahmetci.com.tr"
+generator = false
+#alternate = [
+#  { name = "English (United States)", link = "/en-US/", lang = "en" },
+#  { name = "Türkçe (Türkiye)", link = "/tr-TR/", lang = "tr" },
+#]
 
-# [[project.extra.social]]
-# icon = "fontawesome/brands/mastodon"
-# link = "https://fosstodon.org/@user"
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/doganahmetci"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/twitter"
+link = "https://x.com/cinfagfuru"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/youtube"
+link = "https://www.youtube.com/@çinfağfuru"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/instagram"
+link = "https://www.instagram.com/doganahmetci"
+
+[project.validation]
+invalid_links = true
+invalid_link_anchors = true
+unresolved_references = false
+unresolved_footnotes = false
+unused_definitions = false
+unused_footnotes = false
+shadowed_definitions = false
+shadowed_footnotes = false
+
+[project.plugins.search]
+enabled = true
+
+[project.plugins.tags]
+
+[project.plugins.blog]
+enabled = true
+blog_dir = "blog"
+post_dir = "{blog}/posts"
+post_url_format = "{date}/{file}"
+post_readtime = true
+post_excerpt_separator = "<!-- more -->"
+authors_profiles_name = "authors"
+authors_profiles = true
+authors_profiles_toc = true
+archive = true
+archive_name = "archive"
+archive_date_format = "yyyy-MMMM"
+archive_toc = true
+categories = true
+categories_name = "categories"
+categories_toc = true
 
 [project.markdown_extensions]
 abbr = {}
@@ -93,14 +176,18 @@ attr_list = {}
 def_list = {}
 footnotes = {}
 md_in_html = {}
-toc.permalink = true
+toc.permalink = "⚓︎"
 pymdownx.arithmatex.generic = true
 pymdownx.betterem = {}
 pymdownx.caret = {}
 pymdownx.details = {}
 pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
 pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.options.custom_icons = [
+  "overrides/.icons",
+]
 pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.linenums_style = "pymdownx-inline"
 pymdownx.highlight.line_spans = "__span"
 pymdownx.highlight.pygments_lang_class = true
 pymdownx.inlinehilite = {}

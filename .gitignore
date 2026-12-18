@@ -1,7 +1,7 @@
-logs/*.log
-*.log
-.venv
-venv
-.delvinto
+.cache/
+.vscode/
+.venv/
+venv/
 *.code-workspace
-logs/
+_zensical.toml
+_mkdocs
