@@ -153,8 +153,8 @@ enabled = true
 
 [project.plugins.blog]
 enabled = true
-blog_dir = "blog"
-post_dir = "{blog}/posts"
+#blog_dir = "blog"
+post_dir = "blog/posts"
 post_url_format = "{date}/{file}"
 post_readtime = true
 post_excerpt_separator = "<!-- more -->"
